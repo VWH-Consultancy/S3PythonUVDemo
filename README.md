@@ -1,6 +1,6 @@
 # S3 with Python and uv
 
-A small Python app that creates a bucket in S3-compatible storage, then uploads, lists, downloads and deletes a file. It uses boto3, with [uv](https://docs.astral.sh/uv/) managing Python and the packages.
+A small Python app that creates a bucket in S3-compatible storage, then creates, lists, reads, updates and deletes files. It uses boto3, with [uv](https://docs.astral.sh/uv/) managing Python and the packages.
 
 ## Run it
 
