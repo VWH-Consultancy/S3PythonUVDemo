@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+test.txt
+downloaded_test.txt
+.DS_Store

@@ -1,0 +1,16 @@
+services:
+  s3:
+    image: rustfs/rustfs:latest
+    ports: ["127.0.0.1:9000:9000"]
+    # Local demo values, the same as the defaults in app.py
+    environment:
+      RUSTFS_ACCESS_KEY: minioadmin
+      RUSTFS_SECRET_KEY: minioadmin
+
+  # Only starts when asked: docker compose run --build --rm app
+  app:
+    build: .
+    profiles: [app]
+    depends_on: [s3]
+    environment:
+      S3_ENDPOINT_URL: http://s3:9000

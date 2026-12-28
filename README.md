@@ -1,27 +1,22 @@
-# S3 Python UV Demo
+# S3 with Python and uv
 
-This project demonstrates how to use the Python UV framework to create an S3 CRUD application with boto3.
+A small Python app that creates a bucket in S3-compatible storage, then uploads, lists, downloads and deletes a file. It uses boto3, with [uv](https://docs.astral.sh/uv/) managing Python and the packages.
 
-## Features
+## Run it
 
-- Create, Read, Update and Delete operations on S3-compatible storage
-- Uses Python UV for dependency management
-- Integration with boto3 library for AWS S3 API compatibility
-- Docker setup for local testing
+You need uv and Docker.
 
-## Setup
+```bash
+docker compose up -d --wait   # starts local storage
+uv run app.py
+```
 
-1. Install dependencies using UV:
-   ```
-   uv pip install -r requirements.txt
-   ```
+To run the app in Docker as well:
 
-2. Run the application:
-   ```
-   python app.py
-   ```
+```bash
+docker compose run --build --rm app
+```
 
-## Prerequisites
+To use other storage, set `S3_ENDPOINT_URL`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. If port 9000 is already taken, change the first number in `compose.yaml` and set `S3_ENDPOINT_URL` to match.
 
-- Python 3.8+
-- Docker (for local S3 testing)
+The passwords here are for local use only.

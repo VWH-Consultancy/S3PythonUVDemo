@@ -1,10 +1,8 @@
-FROM python:3.9-slim
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 
 WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked
+COPY app.py .
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-CMD ["python", "app.py"]
+CMD ["uv", "run", "--locked", "app.py"]
